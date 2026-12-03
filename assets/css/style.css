@@ -722,3 +722,11 @@ select option {
     text-decoration: none;
     margin-top: 15px;
 }
+
+/* Note d'un jeu : fond rouge pour 0, vert pour 5 */
+.note-rouge {
+    background-color: #c0392b;
+}
+.note-verte {
+    background-color: #27ae60;
+}

@@ -40,6 +40,19 @@ require_once __DIR__ . '/../../src/pages/ajouter_jeu.php';
                 </div>
 
                 <div class="form-group">
+                    <label for="note">Note</label>
+                    <select id="note" name="note">
+                        <option value="">Non renseigné</option>
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
                     <label for="logo">Logo :</label>
                     <input type="file" id="logo" name="logo" accept="image/jpeg,image/png,image/webp" required>
                     <p class="subtitle">JPEG, PNG ou WebP — 2 Mo maximum.</p>

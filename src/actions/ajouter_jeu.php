@@ -19,6 +19,17 @@ if ($nom === '' || mb_strlen($nom) > 50) {
     erreurAjoutJeu('champs');
 }
 
+// Note d'intérêt : vide = non renseignée (NULL), sinon un entier de 0 à 5.
+$note = $_POST['note'] ?? '';
+if ($note === '') {
+    $note = null;
+} else {
+    $note = (int)$note;
+    if ($note < 0 || $note > 5) {
+        erreurAjoutJeu('note');
+    }
+}
+
 // Étape 3 : récupérer le fichier, vérifier l'envoi puis la limite de 2 Mo.
 if (!isset($_FILES['logo']) || $_FILES['logo']['error'] !== UPLOAD_ERR_OK) {
     erreurAjoutJeu('fichier');
@@ -58,9 +69,9 @@ if (!move_uploaded_file($logo['tmp_name'], $destination)) {
 
 // Étape 7 : ajouter le jeu avec une requête préparée MySQLi.
 try {
-    $requete = "INSERT INTO {$prefixe}jeux (nom, description, logo) VALUES (?, ?, ?)";
+    $requete = "INSERT INTO {$prefixe}jeux (nom, description, logo, note) VALUES (?, ?, ?, ?)";
     $stmt = mysqli_prepare($connexion, $requete);
-    mysqli_stmt_bind_param($stmt, 'sss', $nom, $description, $chemin);
+    mysqli_stmt_bind_param($stmt, 'sssi', $nom, $description, $chemin, $note);
     mysqli_stmt_execute($stmt);
     mysqli_stmt_close($stmt);
 } catch (mysqli_sql_exception $e) {

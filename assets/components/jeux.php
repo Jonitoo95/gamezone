@@ -32,7 +32,7 @@ require_once __DIR__ . '/../../src/pages/jeux.php';
 
             <div class="table-responsive">
                 <table class="game-table">
-                    <thead><tr><th>Nom du Jeu</th><th>Description</th></tr></thead>
+                    <thead><tr><th>Nom du Jeu</th><th>Description</th><th>Note</th></tr></thead>
                     <tbody>
                         <?php foreach ($liste_jeux as $jeu) { ?>
                             <tr>
@@ -45,6 +45,22 @@ require_once __DIR__ . '/../../src/pages/jeux.php';
                                     </div>
                                 </td>
                                 <td class="game-cell game-desc"><?php echo htmlspecialchars($jeu['description'] ?? ''); ?></td>
+                                <?php
+                                // Choisir la classe CSS de la case selon la note : 0 = rouge, 5 = vert.
+                                $classeNote = '';
+                                if ($jeu['note'] !== null && $jeu['note'] == 0) {
+                                    $classeNote = 'note-rouge';
+                                } elseif ($jeu['note'] == 5) {
+                                    $classeNote = 'note-verte';
+                                }
+                                ?>
+                                <td class="game-cell <?php echo $classeNote; ?>">
+                                    <?php if ($jeu['note'] === null) { ?>
+                                        Non renseigné
+                                    <?php } else { ?>
+                                        <?php echo (int)$jeu['note']; ?> / 5
+                                    <?php } ?>
+                                </td>
                             </tr>
                         <?php } ?>
                     </tbody>
