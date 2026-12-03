@@ -1,0 +1,10 @@
+# Configuration locale et secrets
+.env
+.env.*
+!.env.example
+
+# Journaux et fichiers temporaires
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

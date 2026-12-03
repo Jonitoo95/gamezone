@@ -1,0 +1,10 @@
+# Le .env est une configuration privée, jamais une page à télécharger.
+<FilesMatch "(?i)^\.env($|\.)">
+    Require all denied
+</FilesMatch>
+
+# L'historique Git contient aussi d'anciennes versions des fichiers privés.
+RedirectMatch 403 "(?i)/\.git(/|$)"
+
+# Ces dossiers sont inclus par PHP et ne sont pas des pages publiques.
+RedirectMatch 403 "(?i)/src/(config|includes|pages|lib)(/|$)"
